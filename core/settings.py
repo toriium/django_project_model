@@ -156,7 +156,17 @@ DATABASES = {
         "PASSWORD": POSTGRES_PASSWORD,
         "HOST": POSTGRES_HOST,
         "PORT": POSTGRES_PORT,
-        "OPTIONS": {"pool": True},  # psycopg 3 connection pool, one per worker process (requires CONN_MAX_AGE = 0)
+        # psycopg 3 connection pool, one per worker process (requires CONN_MAX_AGE = 0)
+        "OPTIONS": {
+            "pool": {
+                "min_size": 4,  # connections always kept open (4)
+                "max_size": None,  # max connections; extra ones above min_size are opened under load (None = min_size)
+                "timeout": 30.0,  # seconds a request waits for a free connection before PoolTimeout (30.0)
+                "max_waiting": 0,  # max requests queued waiting for a connection, 0 = unlimited (0)
+                "max_idle": 600.0,  # seconds before an idle extra connection (above min_size) is closed (600.0)
+                "max_lifetime": 3600.0,  # seconds before a connection is recycled (3600.0)
+            }
+        },
     }
 }
 

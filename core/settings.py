@@ -156,6 +156,7 @@ DATABASES = {
         "PASSWORD": POSTGRES_PASSWORD,
         "HOST": POSTGRES_HOST,
         "PORT": POSTGRES_PORT,
+        "OPTIONS": {"pool": True},  # psycopg 3 connection pool, one per worker process (requires CONN_MAX_AGE = 0)
     }
 }
 

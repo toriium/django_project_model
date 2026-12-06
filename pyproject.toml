@@ -7,7 +7,6 @@ requires-python = ">=3.12"
 dependencies = [
     "django (>=6.0,<7.0)",
     "python-dotenv (>=1.2.1,<2.0.0)",
-    "psycopg2-binary (>=2.9.11,<3.0.0)",
     "pydantic>=2.13.3",
     "gunicorn>=23.0.0",
     "django-ninja>=1.6.2",
@@ -15,6 +14,7 @@ dependencies = [
     "django-axes[ipware]>=9.0.0",
     "uvicorn>=0.55.0",
     "uvicorn-worker>=0.4.0",
+    "psycopg[binary,pool]>=3.3.9",
 ]
 
 [dependency-groups]

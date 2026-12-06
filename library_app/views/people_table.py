@@ -14,7 +14,7 @@ class PeopleTable(BaseModel):
     active: bool
 
 
-def people_table(request):
+async def people_table(request):
     people_list = [
         PeopleTable(
             name="Alice",

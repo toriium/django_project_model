@@ -13,6 +13,8 @@ dependencies = [
     "django-ninja>=1.6.2",
     "markdown-it-py>=4.2.0",
     "django-axes[ipware]>=9.0.0",
+    "uvicorn>=0.55.0",
+    "uvicorn-worker>=0.4.0",
 ]
 
 [dependency-groups]

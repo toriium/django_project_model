@@ -14,7 +14,7 @@ class ColorTable(BaseModel):
     value: int
 
 
-def multi_table(request):
+async def multi_table(request):
     color_list: list[ColorTable] = [
         ColorTable(name="Red", value=1),
         ColorTable(name="Green", value=2),

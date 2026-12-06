@@ -6,7 +6,7 @@ from .shared_views import generate_static_table_html
 from ..models import Book
 
 
-def books_table(request):
+async def books_table(request):
     class BookTable(BaseModel):
         title: str
         author: str
@@ -20,6 +20,6 @@ def books_table(request):
             publication_year=book.publication_year,
             created_at=book.created_at,
         )
-        for book in Book.objects.select_related("author").all()
+        async for book in Book.objects.select_related("author").all()
     ]
     return generate_static_table_html(request, table_name="Books", values=books)

@@ -9,7 +9,7 @@ class ColorTable(BaseModel):
     value: int
 
 
-def simple_table(request):
+async def simple_table(request):
     color_list: list[ColorTable] = [
         ColorTable(name="Red", value=1),
         ColorTable(name="Green", value=2),

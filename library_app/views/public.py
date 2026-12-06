@@ -3,5 +3,5 @@ from django.shortcuts import render
 
 
 @login_not_required
-def public(request):
+async def public(request):
     return render(request, "library_app/public.html")

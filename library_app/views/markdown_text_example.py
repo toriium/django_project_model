@@ -5,7 +5,7 @@ from django.shortcuts import render
 from shared.markdown_text import build_markdown_text_context
 
 
-def markdown_text_example(request):
+async def markdown_text_example(request):
     text = (Path(__file__).parent / "markdown_text_example.md").read_text()
 
     context = {

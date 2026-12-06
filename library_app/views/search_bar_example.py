@@ -3,7 +3,7 @@ from django.shortcuts import render
 from shared.search_bar import build_search_bar_context
 
 
-def search_bar_example(request):
+async def search_bar_example(request):
     fruits = [
         {"label": "Apple", "color": "red"},
         {"label": "Apricot", "color": "orange"},

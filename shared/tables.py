@@ -45,7 +45,7 @@ def build_static_simple_table_context(table_name: str, values: list[BaseModel], 
     }
 
 
-def build_static_autofilter_model_table_context(
+async def build_static_autofilter_model_table_context(
     request, model: type[models.Model], table_name: str, description: str = ""
 ) -> dict:
     fields = [field for field in model._meta.fields if field.name not in ("id", "created_at", "updated_at")]
@@ -61,17 +61,18 @@ def build_static_autofilter_model_table_context(
         if field.is_relation:
             # Related objects are shown and filtered by their str(), mapped back to primary keys for the query
             related = field.related_model.objects.filter(pk__in=model.objects.values(field.attname))
-            pk_by_label = {str(obj): obj.pk for obj in related}
+            pk_by_label = {str(obj): obj.pk async for obj in related}
             labels = sorted(pk_by_label)
             if selected:
                 queryset = queryset.filter(**{f"{field.attname}__in": [pk_by_label.get(label) for label in selected]})
         else:
-            labels = list(
-                model.objects.exclude(**{field.name: ""})
+            labels = [
+                label
+                async for label in model.objects.exclude(**{field.name: ""})
                 .order_by(field.name)
                 .values_list(field.name, flat=True)
                 .distinct()
-            )
+            ]
             if selected:
                 queryset = queryset.filter(**{f"{field.name}__in": selected})
 
@@ -99,7 +100,7 @@ def build_static_autofilter_model_table_context(
     # The table starts empty and only loads once the Filter button is clicked
     if "filtered" not in request.GET:
         queryset = queryset.none()
-    for obj in queryset:
+    async for obj in queryset:
         row = []
         for field in fields:
             value = getattr(obj, field.name)

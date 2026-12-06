@@ -10,7 +10,7 @@ api = NinjaAPI()
 
 
 @api.get("/test-fetch/", auth=django_auth)
-def test_fetch(request):
+async def test_fetch(request):
     return {"text": "Text from API"}
 
 
@@ -26,8 +26,8 @@ class TableSchema(Schema):
     rows: list[dict]
 
 
-def build_model_response_table(table: type[models.Model], limit: int, offset: int, fields: list[str]) -> TableSchema:
-    qtd_all_rows = table.objects.count()
+async def build_model_response_table(table: type[models.Model], limit: int, offset: int, fields: list[str]) -> TableSchema:
+    qtd_all_rows = await table.objects.acount()
     qtd_pages = math.ceil(qtd_all_rows / limit)
 
     # Fields that will be displayed in the table
@@ -36,7 +36,7 @@ def build_model_response_table(table: type[models.Model], limit: int, offset: in
     columns = fields if fields else all_fields
     columns = [column for column in columns if column not in remove_fields]
 
-    rows = list(table.objects.all()[offset : offset + limit].values(*columns))
+    rows = [row async for row in table.objects.all()[offset : offset + limit].values(*columns)]
 
     return TableSchema(
         limit=limit,
@@ -48,10 +48,10 @@ def build_model_response_table(table: type[models.Model], limit: int, offset: in
 
 
 @api.post("/test-post/", auth=django_auth)
-def test_post(request, payload: TextPayload):
+async def test_post(request, payload: TextPayload):
     return {"text": payload.text}
 
 
 @api.get("/authors", response=TableSchema)
-def list_authors(request, limit: int = 10, offset: int = 0):
-    return build_model_response_table(table=Author, limit=limit, offset=offset, fields=[])
+async def list_authors(request, limit: int = 10, offset: int = 0):
+    return await build_model_response_table(table=Author, limit=limit, offset=offset, fields=[])

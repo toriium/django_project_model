@@ -1,21 +1,22 @@
-import math
+from typing import Literal
 
 from channels.generic.websocket import AsyncWebsocketConsumer
+from pydantic import BaseModel, ValidationError
+from core.utils import validate_model
 
 
-def parse_number(text: str) -> int | float | None:
-    """Returns the text as int or float, or None if it isn't a finite number."""
-    text = text.strip()
-    try:
-        return int(text)
-    except ValueError:
-        pass
-    try:
-        number = float(text)
-    except ValueError:
-        return None
-    # float() also accepts "nan" and "inf"
-    return number if math.isfinite(number) else None
+class NumberRequestInput(BaseModel):
+    value: float
+
+
+class ResultResponse(BaseModel):
+    type: Literal["result"] = "result"
+    value: float
+
+
+class ErrorResponse(BaseModel):
+    type: Literal["error"] = "error"
+    message: str
 
 
 class TestWebSocketConsumer(AsyncWebsocketConsumer):
@@ -27,8 +28,12 @@ class TestWebSocketConsumer(AsyncWebsocketConsumer):
         await self.accept()
 
     async def receive(self, text_data=None, bytes_data=None):
-        number = parse_number(text_data or "")
-        if number is None:
-            await self.send(text_data=f"Error: '{text_data}' is not a number")
-            return
-        await self.send(text_data=str(number * 2))
+        msg = text_data
+
+        request, error = validate_model(NumberRequestInput, {"value": msg})
+
+        if error:
+            response = ErrorResponse(message=error)
+        else:
+            response = ResultResponse(value=request.value * 2)
+        await self.send(text_data=response.model_dump_json())

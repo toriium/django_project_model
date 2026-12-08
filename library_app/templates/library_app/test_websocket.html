@@ -9,10 +9,14 @@
              init() {
                  const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
                  this.socket = new WebSocket(`${protocol}://${location.host}/ws/test/`);
-                 this.socket.onmessage = (event) => { this.received += event.data + '\n'; };
+                 this.socket.onmessage = (event) => {
+                     const data = JSON.parse(event.data);
+                     const line = data.type === 'result' ? `Result: ${data.value}` : `Error: ${data.message}`;
+                     this.received += line + '\n';
+                 };
              },
              send() {
-                 this.socket.send(this.message);
+                 this.socket.send(JSON.stringify({ value: this.message }));
                  this.message = '';
              },
          }"

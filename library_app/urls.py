@@ -12,6 +12,7 @@ urlpatterns = [
     path("public/", views.public, name="public"),
     path("test-fetch/", views.test_fetch, name="test_fetch"),
     path("test-post/", views.test_post, name="test_post"),
+    path("test-websocket/", views.test_websocket, name="test_websocket"),
     path("search-bar/", views.search_bar_example, name="search_bar_example"),
     path("markdown-text/", views.markdown_text_example, name="markdown_text_example"),
     path("authors/", views.authors_table, name="authors_table"),

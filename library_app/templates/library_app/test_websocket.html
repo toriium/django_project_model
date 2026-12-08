@@ -1,0 +1,26 @@
+{% extends "library_app/base.html" %}
+{% block title %}Test WebSocket - Admin Panel{% endblock %}
+{% block page_title %}Test WebSocket{% endblock %}
+{% block content %}
+    <div x-data="{
+             message: '',
+             received: '',
+             socket: null,
+             init() {
+                 const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
+                 this.socket = new WebSocket(`${protocol}://${location.host}/ws/test/`);
+                 this.socket.onmessage = (event) => { this.received += event.data + '\n'; };
+             },
+             send() {
+                 this.socket.send(this.message);
+                 this.message = '';
+             },
+         }"
+         style="width: 320px">
+        <div class="input-group mb-3">
+            <input type="text" x-model="message" @keyup.enter="send()" class="form-control" placeholder="Message">
+            <button class="btn btn-primary" @click="send()">Send</button>
+        </div>
+        <textarea x-model="received" class="form-control" rows="10" readonly></textarea>
+    </div>
+{% endblock %}

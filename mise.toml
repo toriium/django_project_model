@@ -12,7 +12,7 @@ description = "Set up the local development environment using Docker Compose"
 run = "docker compose -f docker-compose.local.yml --env-file ./envs/.env.dev up -d --build"
 
 [tasks.local]
-run = "ENV=DEV uv run python manage.py runserver"
+run = "ENV=DEV uv run uvicorn core.asgi:application --reload"
 
 [tasks.format]
 run = "ruff format && ruff check --fix"

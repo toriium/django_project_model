@@ -33,6 +33,7 @@ class Icons:
     TEST_500 = "bi-exclamation-octagon"
     TEST_FETCH = "bi-cloud-arrow-down"
     TEST_POST = "bi-send"
+    TEST_WEBSOCKET = "bi-broadcast"
     AUTHORS = "bi-person-badge"
     SEARCH_BAR = "bi-search"
     MARKDOWN_TEXT = "bi-markdown"
@@ -113,6 +114,11 @@ def get_nav_items() -> list[NavItem | NavGroup]:
         icon=Icons.TEST_POST,
         url_name="test_post",
     )
+    test_websocket_nav = NavItem(
+        label="Test WebSocket",
+        icon=Icons.TEST_WEBSOCKET,
+        url_name="test_websocket",
+    )
     search_bar_nav = NavItem(
         label="Search Bar",
         icon=Icons.SEARCH_BAR,
@@ -132,6 +138,7 @@ def get_nav_items() -> list[NavItem | NavGroup]:
         test_500_nav,
         test_fetch_nav,
         test_post_nav,
+        test_websocket_nav,
         search_bar_nav,
         markdown_text_nav,
     ]

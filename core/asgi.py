@@ -32,6 +32,7 @@ application = ProtocolTypeRouter(
     {
         "http": django_asgi_app,
         # Origin is checked against ALLOWED_HOSTS; the session user goes into scope["user"]
+        # AllowedHostsOriginValidator ensures the origin header matches ALLOWED_HOSTS, preventing sessions from other origins
         "websocket": AllowedHostsOriginValidator(AuthMiddlewareStack(URLRouter(websocket_urlpatterns))),
     }
 )

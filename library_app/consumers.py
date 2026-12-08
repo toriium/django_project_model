@@ -1,14 +1,13 @@
 from typing import Literal
 
-from channels.generic.websocket import AsyncWebsocketConsumer
-from pydantic import BaseModel, ValidationError
+from channels.generic.websocket import AsyncJsonWebsocketConsumer
+from pydantic import BaseModel, Field
+
 from core.utils import validate_model
-import json
 
 
 class NumberRequestInput(BaseModel):
-    value: float
-
+    value: float = Field(allow_inf_nan=False)
 
 class ResultResponse(BaseModel):
     type: Literal["result"] = "result"
@@ -20,7 +19,7 @@ class ErrorResponse(BaseModel):
     message: str
 
 
-class TestWebSocketConsumer(AsyncWebsocketConsumer):
+class TestWebSocketConsumer(AsyncJsonWebsocketConsumer):
     async def connect(self):
         # HTTP middlewares (LoginRequiredMiddleware) don't run for websockets, so login is checked here
         if not self.scope["user"].is_authenticated:
@@ -28,17 +27,20 @@ class TestWebSocketConsumer(AsyncWebsocketConsumer):
             return
         await self.accept()
 
-    async def receive(self, text_data=None, bytes_data=None):
+    async def receive(self, text_data=None, bytes_data=None, **kwargs):
+        # The base class runs json.loads here and drops the connection on invalid JSON; reply with an error instead
+        # ValueError covers both json.JSONDecodeError and the base class's "No text section" (empty message)
         try:
-            data = json.loads(text_data)
-        except json.JSONDecodeError as e:
-            await self.send(text_data=ErrorResponse(message=str(e)).model_dump_json())
-            return
+            await super().receive(text_data, bytes_data, **kwargs)
+        except ValueError:
+            await self.send_json(ErrorResponse(message="Invalid JSON").model_dump())
 
-        request, error = validate_model(NumberRequestInput, data)
+    async def receive_json(self, content, **kwargs):
+        # content is already a dict (or list, number...) decoded from the JSON text
+        request, error = validate_model(NumberRequestInput, content)
 
         if error:
             response = ErrorResponse(message=error)
         else:
             response = ResultResponse(value=request.value * 2)
-        await self.send(text_data=response.model_dump_json())
+        await self.send_json(response.model_dump())

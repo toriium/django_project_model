@@ -3,6 +3,7 @@ from typing import Literal
 from channels.generic.websocket import AsyncWebsocketConsumer
 from pydantic import BaseModel, ValidationError
 from core.utils import validate_model
+import json
 
 
 class NumberRequestInput(BaseModel):
@@ -28,9 +29,13 @@ class TestWebSocketConsumer(AsyncWebsocketConsumer):
         await self.accept()
 
     async def receive(self, text_data=None, bytes_data=None):
-        msg = text_data
+        try:
+            data = json.loads(text_data)
+        except json.JSONDecodeError as e:
+            await self.send(text_data=ErrorResponse(message=str(e)).model_dump_json())
+            return
 
-        request, error = validate_model(NumberRequestInput, {"value": msg})
+        request, error = validate_model(NumberRequestInput, data)
 
         if error:
             response = ErrorResponse(message=error)

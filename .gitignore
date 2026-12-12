@@ -7,3 +7,5 @@ poetry.lock
 .env
 staticfiles/
 .claude
+# user uploads (MEDIA_ROOT)
+media/

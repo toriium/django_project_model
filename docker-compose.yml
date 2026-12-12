@@ -8,6 +8,7 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
+      - media_files:/app/media:ro # user uploads written by `web`; Caddy only reads and serves them
 
   web:
     build: .
@@ -17,6 +18,8 @@ services:
       - "8000" # visible only to other containers on the compose network (Caddy), not published on the host
     env_file:
       - envs/.env.dev
+    volumes:
+      - media_files:/app/media # user uploads (MEDIA_ROOT), persisted across rebuilds
     depends_on:
       - postgres_server
       - caddy
@@ -35,4 +38,5 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
 
 volumes:
+  media_files:
   postgres_data:

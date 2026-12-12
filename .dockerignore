@@ -1,4 +1,4 @@
 .git
 .venv
 .env
-*.sqlite3
+*.sqlite3media/

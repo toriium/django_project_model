@@ -24,6 +24,10 @@ WORKDIR /app
 # Files stay owned by root, so appuser can read/execute but not modify them
 COPY --from=builder /app /app
 
+# User uploads (MEDIA_ROOT) are written at runtime, so only this folder is writable by appuser;
+# a fresh volume mounted here inherits this ownership
+RUN mkdir -p /app/media && chown appuser:appuser /app/media
+
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 
 USER appuser

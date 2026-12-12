@@ -8,8 +8,17 @@
 # }
 
 localhost {
-	# static files are served by the app itself (WhiteNoise)
-	reverse_proxy web:8000 {
-		header_up X-Real-IP {client_ip} # always overwritten by Caddy, so clients can't spoof it
+	# user uploads (MEDIA_ROOT), read from the volume shared with `web`
+	handle /media/* {
+		uri strip_prefix /media
+		root * /app/media
+		file_server
+	}
+
+	# everything else, static files included (served by the app itself via WhiteNoise)
+	handle {
+		reverse_proxy web:8000 {
+			header_up X-Real-IP {client_ip} # always overwritten by Caddy, so clients can't spoof it
+		}
 	}
 }

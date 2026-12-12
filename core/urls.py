@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 
@@ -11,3 +13,6 @@ urlpatterns = [
     path("", include("django.contrib.auth.urls")),
     path("", include("library_app.urls")),
 ]
+
+# Serves uploads in local dev (`mise run local`, no Caddy); no-op when DEBUG is False, where Caddy serves /media/
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

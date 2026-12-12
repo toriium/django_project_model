@@ -1,6 +1,7 @@
 services:
   caddy:
     image: caddy:2-alpine
+    profiles: ["full"] # only needed when `web` runs in a container (it proxies to web:8000)
     restart: always
     ports:
       - "80:80"
@@ -11,11 +12,14 @@ services:
 
   web:
     build: .
+    profiles: ["full"] # `docker compose --profile full up`; without it only postgres starts (local dev)
     restart: always
     expose:
       - "8000" # visible only to other containers on the compose network (Caddy), not published on the host
     env_file:
       - envs/.env.dev
+    volumes:
+      - static_files:/app/staticfiles # shares collectstatic output with Caddy
     depends_on:
       - postgres_server
       - caddy

@@ -208,6 +208,9 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"  # output folder for collectstatic
 
+MEDIA_URL = "/media/"
+MEDIA_ROOT = Path(BASE_DIR / "media")
+
 # login
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"

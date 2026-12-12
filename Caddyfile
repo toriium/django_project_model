@@ -8,15 +8,8 @@
 # }
 
 localhost {
-	handle /static/* {
-		uri strip_prefix /static
-		root * /app/staticfiles
-		file_server
-	}
-
-	handle {
-		reverse_proxy web:8000 {
-			header_up X-Real-IP {client_ip} # always overwritten by Caddy, so clients can't spoof it
-		}
+	# static files are served by the app itself (WhiteNoise)
+	reverse_proxy web:8000 {
+		header_up X-Real-IP {client_ip} # always overwritten by Caddy, so clients can't spoof it
 	}
 }

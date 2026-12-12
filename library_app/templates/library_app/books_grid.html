@@ -1,0 +1,35 @@
+{% extends "library_app/base.html" %}
+{% block title %}Books Grid - Admin Panel{% endblock %}
+{% block page_title %}Books Grid{% endblock %}
+{% block content %}
+    {# 6 columns on large screens, fewer on smaller ones so covers don't get too narrow #}
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+        {% for book in books %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    {# 2:3 box, the cover's proportion, so cards line up even without an image #}
+                    <div class="ratio card-img-top bg-white border-bottom"
+                         style="--bs-aspect-ratio: 150%">
+                        {% if book.cover %}
+                            <img src="{{ book.cover.url }}"
+                                 alt="Cover of {{ book.title }}"
+                                 class="object-fit-cover"
+                                 loading="lazy">
+                        {% else %}
+                            <div class="d-flex align-items-center justify-content-center text-secondary">
+                                <i class="bi bi-book fs-1"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-1 text-truncate" title="{{ book.title }}">{{ book.title }}</h6>
+                        <p class="card-text small text-secondary mb-0 text-truncate">{{ book.author.name }}</p>
+                        <p class="card-text small text-secondary mb-0">{{ book.publication_year }}</p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-secondary">No books yet.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

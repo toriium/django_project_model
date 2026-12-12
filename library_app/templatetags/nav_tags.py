@@ -53,6 +53,11 @@ def get_nav_items() -> list[NavItem | NavGroup]:
             url_name="books_table",
         ),
         NavItem(
+            label="Books Grid",
+            icon=Icons.BOOKS,
+            url_name="books_grid",
+        ),
+        NavItem(
             label="People",
             icon=Icons.PEOPLE,
             url_name="people_table",

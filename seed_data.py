@@ -11,8 +11,11 @@ import django
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings")
 django.setup()
 
+from django.core.files.base import ContentFile  # noqa: E402
 from django.db import transaction  # noqa: E402
+from django.utils.text import slugify  # noqa: E402
 
+from gen_cover import make_cover  # noqa: E402
 from library_app.models import Author, Book, Country  # noqa: E402
 
 COUNTRIES = [
@@ -327,6 +330,10 @@ BOOKS = [
 
 @transaction.atomic
 def run():
+    # Removes the old cover files too: deleting the rows alone would leave them orphaned in MEDIA_ROOT
+    for book in Book.objects.exclude(cover=""):
+        book.cover.delete(save=False)
+
     # Delete in dependency order, since the foreign keys are PROTECT
     Book.objects.all().delete()
     Author.objects.all().delete()
@@ -341,7 +348,9 @@ def run():
         authors_by_name[data["name"]] = Author.objects.create(**{**data, "country": countries_by_name[data["country"]]})
 
     for data in BOOKS:
-        Book.objects.create(**{**data, "author": authors_by_name[data["author"]]})
+        book = Book(**{**data, "author": authors_by_name[data["author"]]})
+        # saves the PNG under MEDIA_ROOT/books/covers/ and the book row in one go
+        book.cover.save(f"{slugify(data['title'])}.png", ContentFile(make_cover(data["title"])))
 
     print(f"Countries in database: {Country.objects.count()}")
     print(f"Authors in database: {Author.objects.count()}")

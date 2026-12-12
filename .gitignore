@@ -9,3 +9,4 @@ staticfiles/
 .claude
 # user uploads (MEDIA_ROOT)
 media/
+.vscode/settings.json

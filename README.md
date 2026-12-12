@@ -51,3 +51,8 @@ with "(no-op)", this means will not execute any command in the DB
 
 
 run `python manage.py migrate`
+
+
+# Where to save the files
+- Static for aplications files
+- Media for files that can change in the future, withot need of a new deploy

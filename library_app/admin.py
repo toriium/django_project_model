@@ -9,5 +9,5 @@ from .models import Book
 class BookAdmin(admin.ModelAdmin):
     list_display = ("title", "author", "publication_year")
     advanced_filter_fields = ("title", "author")
-    list_filter = [field.name for field in Book._meta.fields]
-    search_fields = ("title", "author")
+    list_filter = ("title", "author")
+    search_fields = ("title", "author__name")  # FK: search by the related field, not the FK itself

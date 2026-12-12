@@ -34,6 +34,7 @@ class Book(BaseModel):
     publication_year = models.IntegerField()
     genre = models.CharField(max_length=100, default="")
     published_at = models.DateField(null=True)
+    cover = models.ImageField(upload_to="books/covers/", null=True, blank=True)  # saved under MEDIA_ROOT
 
     def __str__(self):
         return f"{self.title} ({self.author})"

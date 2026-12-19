@@ -16,4 +16,7 @@ media/
 # production secrets, created only on the server (copy from envs/.env.template)
 envs/.env.prd
 
-certs/
+
+# SSL certificates
+certs/*
+!certs/.gitkeep

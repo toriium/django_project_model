@@ -17,7 +17,7 @@ services:
     expose:
       - "8000" # visible only to other containers on the compose network (Caddy), not published on the host
     env_file:
-      - envs/.env.dev
+      - ${ENV_FILE:-envs/.env.prd} # set by `mise run up [env]`; the same file given to --env-file
     volumes:
       - media_files:/app/media # user uploads (MEDIA_ROOT), persisted across rebuilds
     depends_on:

@@ -1,5 +1,7 @@
 [tasks.up]
-run = "docker compose --env-file ./envs/.env.dev --profile full up -d --build"
+description = "Build and start the full stack (web + caddy + postgres) with envs/.env.<env>"
+usage = 'arg "[env]" default="prd" help="which envs/.env.<env> file to use, e.g. prd or dev"'
+run = "export ENV_FILE=./envs/.env.${usage_env}; docker compose --env-file $ENV_FILE --profile full up -d --build"
 
 [tasks.down]
 run = "docker compose --profile full down"
@@ -12,7 +14,7 @@ description = "Set up the local development environment using Docker Compose"
 run = "docker compose --env-file ./envs/.env.dev up -d"
 
 [tasks.local]
-run = "ENV=DEV uv run uvicorn core.asgi:application --reload"
+run = "ENV=DEV uv run uvicorn core.asgi:application --reload --reload-include '*.html'"
 
 [tasks.format]
 run = "ruff format && ruff check --fix"

@@ -1,12 +1,19 @@
 .idea
+.venv
 
 *.sqlite3
 __pycache__/
 *.pyc
 poetry.lock
 .env
+.env.old
 staticfiles/
 .claude
 # user uploads (MEDIA_ROOT)
 media/
 .vscode/settings.json
+
+# production secrets, created only on the server (copy from envs/.env.template)
+envs/.env.prd
+
+certs/

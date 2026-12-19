@@ -20,13 +20,14 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# In Production, the environment variables will be set in the environment, not in a file.
+# The .env in the project root only says which env file to use, e.g. ENV_FILE=envs/.env.local
+# Variables already set in the environment (e.g. by docker compose) are not overwritten.
+load_dotenv(BASE_DIR / ".env")
+if env_file := os.getenv("ENV_FILE"):
+    load_dotenv(BASE_DIR / env_file)
+
 ENV: Literal["PRD", "QA", "DEV"] = os.getenv("ENV") or "DEV"
 print(f"ENV: {ENV}")
-
-# Only needs to load the .env file in local development
-if ENV == "DEV":
-    load_dotenv(BASE_DIR / "envs/.env.local")
 
 def get_var(name: str, source: str="env") -> str:
     # Skips retrieving the variable during Docker build (collectstatic)

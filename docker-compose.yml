@@ -8,6 +8,8 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./certs:/certs:ro # own TLS certificate (e.g. Cloudflare Origin), referenced by `tls` in the Caddyfile
+      - caddy_data:/data # Caddy's certificates and state, persisted across rebuilds
       - media_files:/app/media:ro # user uploads written by `web`; Caddy only reads and serves them
 
   web:
@@ -40,3 +42,4 @@ services:
 volumes:
   media_files:
   postgres_data:
+  caddy_data:

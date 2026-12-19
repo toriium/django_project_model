@@ -8,6 +8,8 @@
 # }
 
 localhost {
+	# own certificate instead of automatic HTTPS: replace localhost with your domain and uncomment
+	# tls /certs/your-domain.pem /certs/your-domain.key
 	# user uploads (MEDIA_ROOT), read from the volume shared with `web`
 	handle /media/* {
 		uri strip_prefix /media
